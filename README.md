@@ -1,6 +1,6 @@
 # Auditory Entity Tracks
 
-[中文项目主页](https://auditoryentitytracks.github.io/AET.github.io/) · [English project page](https://auditoryentitytracks.github.io/AET.github.io/en.html) · [论文 PDF](https://auditoryentitytracks.github.io/AET.github.io/assets/auditory-entity-tracks.pdf)
+[中文项目主页](https://auditoryentitytracks.github.io/AET/) · [English project page](https://auditoryentitytracks.github.io/AET/en.html) · [论文 PDF](https://auditoryentitytracks.github.io/AET/assets/auditory-entity-tracks.pdf)
 
 本目录是论文的双语 GitHub Pages 主页。用浏览器打开 [index.html](index.html) 阅读中文页，或打开 [en.html](en.html) 阅读英文页。网页、字体、插图、示例音频、论文 PDF 和 BibTeX 均随项目提供。
 
