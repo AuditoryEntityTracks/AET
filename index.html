@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Auditory Entity Tracks · 多声源音频理解</title>
+  <meta name="description" content="Auditory Entity Tracks 为重叠的声音事件构建带时间边界的实体轨迹。阅读研究论文、试听示例，并查看 PolyBench 实验结果。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Auditory Entity Tracks">
+  <meta property="og:description" content="Auditory Entity Tracks 为重叠的声音事件构建带时间边界的实体轨迹。阅读研究论文、试听示例，并查看 PolyBench 实验结果。">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="interactions.js" defer></script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="AET 主页"><span class="signal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>AET</span></a>
+      <div class="nav-group">
+        <nav aria-label="页内导航">
+          <a class="nav-motivation" href="#motivation">研究动机</a>
+          <a href="#method">方法</a>
+          <a href="#results">结果</a>
+          <a href="#citation">引用</a>
+        </nav>
+        <a class="language" href="en.html" hreflang="en" lang="en" aria-label="Read in English"><span class="globe-icon" aria-hidden="true"></span>English</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>计算听觉 · 音频语言建模</p>
+        <h1 id="project-title" lang="en">Auditory<br><em>Entity Tracks</em></h1>
+        <p class="subtitle">面向多声源音频理解的结构化声源接口</p>
+        <p class="hero-deck">当几种声音同时响起，怎样知道谁在何时发声？AET 为每次声音事件构建一条带时间边界的轨迹，供语言模型逐一引用。</p>
+        <p class="byline" lang="en"><span>Zhiyuan Hu<sup>1</sup></span> <span>Qiyu Zhang<sup>2</sup></span> <span>Xusheng Yang<sup>1</sup></span> <span>Yuexian Zou<sup>1,∗</sup></span></p>
+        <div class="hero-affils"><a href="#affiliations"><sup>1</sup> 北京大学深圳研究生院</a><a href="#affiliations"><sup>2</sup> 武汉大学</a></div>
+        <div class="actions">
+          <a class="button primary" href="assets/auditory-entity-tracks.pdf"><span class="paper-icon" aria-hidden="true"></span>阅读论文</a>
+          <a class="button secondary" href="#citation"><span class="quote-icon" aria-hidden="true">“</span>引用论文</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <figure class="scene" aria-labelledby="scene-title" aria-describedby="scene-note">
+          <figcaption class="scene-top">
+            <span class="scene-name" id="scene-title">声景时间轴</span>
+            <span class="scene-format">单声道<span aria-hidden="true"> / </span>10 s</span>
+          </figcaption>
+          <div class="instrument">
+            <div class="plot-caption"><span>混音频谱</span><span class="energy">弱 <i aria-hidden="true"></i> 强</span></div>
+            <div class="matrix">
+              <div class="freqs" aria-hidden="true"><span>8k</span><span>1k</span><span>80<span class="unit"> Hz</span></span></div>
+              <div class="spectrogram"><img src="assets/spectrogram.png" width="1400" height="368" alt="十秒合成混音的对数频谱图。鸟鸣形成短促的弧线，铃声形成水平泛音，脚步形成一连串宽频脉冲。"><span class="spectral-grid" aria-hidden="true"></span></div>
+              <span class="track-id" aria-hidden="true">T1</span><div class="lane"><button disabled type="button" class="event bird" data-start="0.4" data-end="3.8" style="--left:4%;--width:34%" aria-label="鸟鸣，0.4 至 3.8 秒。定位到起点" title="鸟鸣，0.4 至 3.8 秒。定位到起点">鸟鸣</button></div>
+              <span class="track-id" aria-hidden="true">T2</span><div class="lane"><button disabled type="button" class="event bell" data-start="2.6" data-end="6.8" style="--left:26%;--width:42%" aria-label="铃声，2.6 至 6.8 秒。定位到起点" title="铃声，2.6 至 6.8 秒。定位到起点">铃声</button></div>
+              <span class="track-id" aria-hidden="true">T3</span><div class="lane"><button disabled type="button" class="event foot" data-start="5.4" data-end="9.6" style="--left:54%;--width:42%" aria-label="脚步，5.4 至 9.6 秒。定位到起点" title="脚步，5.4 至 9.6 秒。定位到起点">脚步</button></div>
+              <span class="time-unit" aria-hidden="true">s</span>
+              <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+              <div class="cursor-field" aria-hidden="true"><i class="playhead"></i></div>
+            </div>
+          </div>
+          <div class="transport">
+            <audio id="scene-audio" controls preload="none" src="assets/sound-scene.wav" aria-label="鸟鸣、铃声与脚步的合成混音"></audio>
+            <div class="enhanced-controls" hidden>
+              <button type="button" class="play" data-play="播放示例" data-pause="暂停" data-ended="重新播放"><span class="play-disc" aria-hidden="true"><i></i></span><span class="play-label">播放示例</span></button>
+              <input type="range" class="seek" min="0" max="10" step="0.01" value="0" aria-label="调整示例播放位置（秒）" aria-valuetext="0 s" dir="ltr">
+              <span class="timer" aria-hidden="true"><b>0.0</b> / 10 s</span>
+            </div>
+            <span class="player-status" role="status" data-error="可使用下方的浏览器播放器重试。"></span>
+          </div>
+        </figure>
+        <p class="scene-note" id="scene-note"><span class="note-key" aria-hidden="true"></span><span>声音由合成器生成，区间为手工标注。 <span class="seek-hint" hidden>点选轨迹可定位到对应事件。</span></span></p>
+      </div>
+    </section>
+
+    <div class="metrics-band">
+      <dl class="shell metrics">
+        <div><dt>PolyBench 宏平均准确率</dt><dd>70.8<small>%</small></dd><dd class="metric-note">较同监督微调高 4.2 个百分点</dd></div>
+        <div><dt>每 10 秒的音频输入 token 数</dt><dd>250 <span class="math-arrow">→</span> 24</dd><dd class="metric-note">6 条轨迹，每条 4 个 token</dd></div>
+        <div><dt>可训练参数相对主干的比例</dt><dd>0.55<small>%</small></dd><dd class="metric-note">轨迹模块与 LoRA 共 5,910 万个参数</dd></div>
+      </dl>
+    </div>
+
+    <section id="motivation" class="shell section why" aria-labelledby="why-title">
+      <div class="why-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>研究动机</p>
+        <h2 id="why-title"><span class="phrase">声音和时间，</span><span class="phrase">为什么要配对？</span></h2>
+        <p>在 PolyBench 的 728 段音频上，冻结的 Qwen3-Omni-30B-A3B 直接读取混音时，宏平均准确率为 <strong>68.7%</strong>。按真实事件区间裁取混音，并将每段和它的时间标记一起输入后，准确率升至 <strong>82.1%</strong>。仅给出真实类别和时间的文本参照为 87.3%。</p>
+        <p>保留这些音轨，只打乱时间标记的归属，计数和首次重叠检测仍保留 <strong>92.2%</strong> 的原有增益。需要把特定声源对应到时间的三项任务只保留 <strong>12.0%</strong>。</p>
+      </div>
+      <figure class="source-figure oracle-figure">
+        <a href="assets/binding-experiment.pdf" class="image-link" aria-label="打开轨迹配对实验原图（PDF）"><img src="assets/binding-experiment.png" width="1118" height="492" loading="lazy" alt="论文原图。计数和检测在打乱配对后接近正确配对的得分，时长、并发和分类则回落至接近混音基线。"></a>
+        <figcaption><span>冻结模型的受控实验 · Cnt 计数、Det 检测、Dur 时长、Cnc 并发、Cls 分类</span><a href="assets/binding-experiment.pdf">查看原图</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="method-band section" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-intro">
+          <div><p class="eyebrow"><span aria-hidden="true"></span>方法</p><h2 id="method-title">每条轨迹，四个 token</h2></div>
+          <p>冻结的 Dasheng-base 编码器每 10 秒输出 250 帧。六个查询通过四层竞争式注意力在每个时频位置分配证据，再把各自的实体表示送入经 LoRA 适配的语言模型。</p>
+        </div>
+        <div class="method-grid">
+          <figure class="source-figure architecture">
+            <a href="assets/architecture.png" class="image-link" aria-label="打开完整分辨率的 AET 架构图"><img src="assets/architecture.png" width="1802" height="873" loading="lazy" alt="AET 架构原图。冻结编码器的帧经竞争式注意力汇集到 K 条轨迹，每条轨迹向语言模型提供标识、时间、语义和声学四个 token。"></a>
+            <figcaption><span>AET 架构 · 论文实验使用 Dasheng-base 与 6 条轨迹。</span><a href="assets/architecture.png">查看原图</a></figcaption>
+          </figure>
+          <div class="token-key">
+            <h3>语言模型读到什么？</h3>
+            <dl><div><dt><code>&lt;trk<sub>k</sub>&gt;</code> <b>轨迹标识</b></dt><dd>为第 k 条轨迹提供可引用的身份。</dd></div>
+              <div><dt><code>&lt;span&gt;</code> <b>时间范围</b></dt><dd>记录活跃帧，以及估计的起止边界。</dd></div>
+              <div><dt><code>&lt;sem&gt;</code> <b>语义表示</b></dt><dd>与 CLAP 文本空间对齐，表示声音类别。</dd></div>
+              <div><dt><code>&lt;ac&gt;</code> <b>声学残差</b></dt><dd>保留语义向量之外的声学细节。</dd></div></dl>
+          </div>
+        </div>
+        <p class="scope-note"><strong>训练与推理</strong>训练时，匈牙利匹配将轨迹分配给带类别和起止时间的事件。推理时只需混音。当前的轨迹在单个窗口中建模，跨窗口跟踪同一声源仍是开放问题。</p>
+      </div>
+    </section>
+
+    <section id="results" class="shell section results" aria-labelledby="results-title">
+      <div class="section-intro">
+        <div><p class="eyebrow"><span aria-hidden="true"></span>实验结果</p><h2 id="results-title">AET 的提升体现在哪里？</h2></div>
+        <p>AET 与微调基线使用同一 Qwen2.5-Omni-7B 主干和同一批问答监督。论文报告的训练结果为三个随机种子的均值。</p>
+      </div>
+      <div class="result-picker" aria-label="选择实验结果"><a id="tab-polybench" href="#polybench">PolyBench</a>
+        <a id="tab-balanced" href="#balanced">等时长并发</a>
+        <a id="tab-unseen" href="#unseen">未见声源组合</a></div>
+      <div class="result-panel" id="polybench">
+        <div class="finding"><p class="finding-stat">+6.9<small>个百分点</small></p>
+          <h3>首次重叠检测</h3><p>AET 在五项子任务上均超过同监督微调。计数与首次重叠检测的增益最大。五项宏平均为 70.8%，论文中的 Qwen3-Omni-30B 对照为 68.7%。</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=3">论文表 1</a></div>
+        <div class="data-side"><table><caption class="sr-only">PolyBench</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col"><abbr title="同监督微调">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">差值</th></tr></thead>
+          <tbody><tr><th scope="row">计数</th><td>56.8</td><td class="aet-cell">63.6</td><td class="delta">+6.8</td></tr><tr><th scope="row">时长</th><td>68.4</td><td class="aet-cell">70.9</td><td class="delta">+2.5</td></tr><tr><th scope="row">并发</th><td>75.9</td><td class="aet-cell">78.4</td><td class="delta">+2.5</td></tr><tr><th scope="row">分类</th><td>74.8</td><td class="aet-cell">76.8</td><td class="delta">+2.0</td></tr><tr><th scope="row">首次重叠检测</th><td>57.3</td><td class="aet-cell">64.2</td><td class="delta">+6.9</td></tr><tr class="average"><th scope="row">宏平均准确率</th><td>66.6</td><td class="aet-cell">70.8</td><td class="delta">+4.2</td></tr><tr><th scope="row">F1</th><td>69.1</td><td class="aet-cell">72.7</td><td class="delta">+3.6</td></tr></tbody></table><p class="table-note">分数按百分制列出，差值为 AET 减去同监督微调（SFT）的百分点数。</p></div>
+      </div>
+      <div class="result-panel" id="balanced">
+        <div class="finding"><p class="finding-stat">−9.9<small>个百分点</small></p>
+          <h3>并发判断的偏差差距</h3><p>重叠和单声源音频的总时长相等，按题目计只有 27% 为正例。AET 将真阳性率和真阴性率之差的绝对值从 20.2% 降至 10.3%。</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=4">论文表 2</a></div>
+        <div class="data-side"><table><caption class="sr-only">等时长并发</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col"><abbr title="同监督微调">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">差值</th></tr></thead>
+          <tbody><tr><th scope="row">准确率</th><td>80.7</td><td class="aet-cell">89.0</td><td class="delta">+8.3</td></tr><tr><th scope="row">F1</th><td>64.8</td><td class="aet-cell">80.0</td><td class="delta">+15.2</td></tr><tr><th scope="row">偏差差距 ↓</th><td>20.2</td><td class="aet-cell">10.3</td><td class="delta">−9.9</td></tr><tr><th scope="row">假阳性占比 ↓</th><td>10.1</td><td class="aet-cell">6.0</td><td class="delta">−4.1</td></tr><tr><th scope="row">假阴性占比 ↓</th><td>9.2</td><td class="aet-cell">5.0</td><td class="delta">−4.2</td></tr></tbody></table><p class="table-note">分数按百分制列出，差值为 AET 减去同监督微调（SFT）的百分点数。</p></div>
+      </div>
+      <div class="result-panel" id="unseen">
+        <div class="finding"><p class="finding-stat">+10.8<small>个百分点</small></p>
+          <h3>未见组合的计数准确率</h3><p>单个声源类别可以在训练中出现，测试的是此前未见的类别组合。从已见组合到未见组合，AET 的五项宏平均下降 4.7 个百分点，同监督微调下降 9.7 个百分点。</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=4">论文表 3</a></div>
+        <div class="data-side"><table><caption class="sr-only">未见声源组合</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col"><abbr title="同监督微调">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">差值</th></tr></thead>
+          <tbody><tr><th scope="row">计数 · 已见</th><td>62.4</td><td class="aet-cell">65.8</td><td class="delta">+3.4</td></tr><tr><th scope="row">计数 · 未见</th><td>50.1</td><td class="aet-cell">60.9</td><td class="delta">+10.8</td></tr><tr><th scope="row">检测 · 已见</th><td>63.1</td><td class="aet-cell">66.9</td><td class="delta">+3.8</td></tr><tr><th scope="row">检测 · 未见</th><td>50.3</td><td class="aet-cell">61.2</td><td class="delta">+10.9</td></tr></tbody></table><p class="table-note">分数按百分制列出，差值为 AET 减去同监督微调（SFT）的百分点数。</p></div>
+      </div>
+    </section>
+
+    <section id="citation" class="cite-band section" aria-labelledby="cite-title">
+      <div class="shell citation-grid">
+        <div class="cite-info">
+          <p class="eyebrow"><span aria-hidden="true"></span>论文信息</p>
+          <h2 id="cite-title">引用这篇论文</h2>
+          <p class="paper-name" lang="en">Auditory Entity Tracks: A Structured Source Interface for Polyphonic Audio Understanding</p>
+          <p class="cite-authors" lang="en">Zhiyuan Hu<sup>1</sup>, Qiyu Zhang<sup>2</sup>, Xusheng Yang<sup>1</sup>, Yuexian Zou<sup>1,∗</sup></p>
+          <div class="affiliations" id="affiliations"><p><sup>1</sup> 北京大学深圳研究生院，广东省超高清沉浸式媒体技术重点实验室</p><p><sup>2</sup> 武汉大学</p><p><sup>∗</sup> 通讯作者</p></div>
+        </div>
+        <div class="bib-box">
+          <div class="bib-header"><span>BibTeX</span><button class="copy" data-copied="已复制" data-manual="已选中引用文本，可使用系统复制命令。" hidden type="button"><span class="copy-icon" aria-hidden="true"></span><span>复制</span></button></div>
+          <pre><code id="bibtex"><span class="bib-type">@unpublished</span>{huAET,
+  <span class="bib-key">author</span> = {Hu, Zhiyuan and Zhang, Qiyu and
+    Yang, Xusheng and Zou, Yuexian},
+  <span class="bib-key">title </span> = {Auditory Entity Tracks: A Structured Source
+    Interface for Polyphonic Audio Understanding},
+  <span class="bib-key">note  </span> = {Manuscript}
+}</code></pre>
+          <div class="bib-bottom"><a href="assets/auditory-entity-tracks.bib" download="auditory-entity-tracks.bib">下载 .bib 文件</a><span class="copy-status" role="status"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span lang="en">Auditory Entity Tracks</span><a href="#top">返回页首</a></div></footer>
+</body>
+</html>

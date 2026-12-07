@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Auditory Entity Tracks · Polyphonic Audio Understanding</title>
+  <meta name="description" content="Auditory Entity Tracks gives an audio-language model a time-aligned representation of overlapping sound events. Explore the audio example, paper and PolyBench results.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Auditory Entity Tracks">
+  <meta property="og:description" content="Auditory Entity Tracks gives an audio-language model a time-aligned representation of overlapping sound events. Explore the audio example, paper and PolyBench results.">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="interactions.js" defer></script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top" aria-label="AET home"><span class="signal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>AET</span></a>
+      <div class="nav-group">
+        <nav aria-label="Page sections">
+          <a class="nav-motivation" href="#motivation">Motivation</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Cite</a>
+        </nav>
+        <a class="language" href="index.html" hreflang="zh-CN" lang="zh-CN" aria-label="阅读中文版"><span class="globe-icon" aria-hidden="true"></span>中文</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell hero" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>Computational audition · Audio-language modeling</p>
+        <h1 id="project-title" lang="en">Auditory<br><em>Entity Tracks</em></h1>
+        <p class="subtitle">A Structured Source Interface for Polyphonic Audio Understanding</p>
+        <p class="hero-deck">When sounds overlap, which source is active when? AET gives each sound event a time-aligned track that a language model can refer to.</p>
+        <p class="byline" lang="en"><span>Zhiyuan Hu<sup>1</sup></span> <span>Qiyu Zhang<sup>2</sup></span> <span>Xusheng Yang<sup>1</sup></span> <span>Yuexian Zou<sup>1,∗</sup></span></p>
+        <div class="hero-affils"><a href="#affiliations"><sup>1</sup> Peking University, Shenzhen Graduate School</a><a href="#affiliations"><sup>2</sup> Wuhan University</a></div>
+        <div class="actions">
+          <a class="button primary" href="assets/auditory-entity-tracks.pdf"><span class="paper-icon" aria-hidden="true"></span>Read paper</a>
+          <a class="button secondary" href="#citation"><span class="quote-icon" aria-hidden="true">“</span>Cite paper</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <figure class="scene" aria-labelledby="scene-title" aria-describedby="scene-note">
+          <figcaption class="scene-top">
+            <span class="scene-name" id="scene-title">Sound scene timeline</span>
+            <span class="scene-format">Mono<span aria-hidden="true"> / </span>10 s</span>
+          </figcaption>
+          <div class="instrument">
+            <div class="plot-caption"><span>Mixture spectrogram</span><span class="energy">Low <i aria-hidden="true"></i> High</span></div>
+            <div class="matrix">
+              <div class="freqs" aria-hidden="true"><span>8k</span><span>1k</span><span>80<span class="unit"> Hz</span></span></div>
+              <div class="spectrogram"><img src="assets/spectrogram.png" width="1400" height="368" alt="Log-frequency spectrogram of the ten-second synthetic mix. Short curved chirps give way to sustained bell harmonics and a series of broadband footstep pulses."><span class="spectral-grid" aria-hidden="true"></span></div>
+              <span class="track-id" aria-hidden="true">T1</span><div class="lane"><button disabled type="button" class="event bird" data-start="0.4" data-end="3.8" style="--left:4%;--width:34%" aria-label="Birdsong, 0.4 to 3.8 seconds. Seek to onset" title="Birdsong, 0.4 to 3.8 seconds. Seek to onset">Birdsong</button></div>
+              <span class="track-id" aria-hidden="true">T2</span><div class="lane"><button disabled type="button" class="event bell" data-start="2.6" data-end="6.8" style="--left:26%;--width:42%" aria-label="Bell, 2.6 to 6.8 seconds. Seek to onset" title="Bell, 2.6 to 6.8 seconds. Seek to onset">Bell</button></div>
+              <span class="track-id" aria-hidden="true">T3</span><div class="lane"><button disabled type="button" class="event foot" data-start="5.4" data-end="9.6" style="--left:54%;--width:42%" aria-label="Footsteps, 5.4 to 9.6 seconds. Seek to onset" title="Footsteps, 5.4 to 9.6 seconds. Seek to onset">Footsteps</button></div>
+              <span class="time-unit" aria-hidden="true">s</span>
+              <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+              <div class="cursor-field" aria-hidden="true"><i class="playhead"></i></div>
+            </div>
+          </div>
+          <div class="transport">
+            <audio id="scene-audio" controls preload="none" src="assets/sound-scene.wav" aria-label="Synthetic mix of birdsong, a bell and footsteps"></audio>
+            <div class="enhanced-controls" hidden>
+              <button type="button" class="play" data-play="Play scene" data-pause="Pause" data-ended="Replay"><span class="play-disc" aria-hidden="true"><i></i></span><span class="play-label">Play scene</span></button>
+              <input type="range" class="seek" min="0" max="10" step="0.01" value="0" aria-label="Seek within the scene (seconds)" aria-valuetext="0 s" dir="ltr">
+              <span class="timer" aria-hidden="true"><b>0.0</b> / 10 s</span>
+            </div>
+            <span class="player-status" role="status" data-error="Retry with the browser’s audio controls."></span>
+          </div>
+        </figure>
+        <p class="scene-note" id="scene-note"><span class="note-key" aria-hidden="true"></span><span>Synthesized audio with hand-labeled intervals. <span class="seek-hint" hidden>Select a track to seek to its onset.</span></span></p>
+      </div>
+    </section>
+
+    <div class="metrics-band">
+      <dl class="shell metrics">
+        <div><dt>PolyBench macro accuracy</dt><dd>70.8<small>%</small></dd><dd class="metric-note">4.2 points above matched fine-tuning</dd></div>
+        <div><dt>Audio tokens per 10-second window</dt><dd>250 <span class="math-arrow">→</span> 24</dd><dd class="metric-note">Six tracks with four tokens each</dd></div>
+        <div><dt>Trainable parameters relative to backbone</dt><dd>0.55<small>%</small></dd><dd class="metric-note">59.1M parameters across AET and LoRA</dd></div>
+      </dl>
+    </div>
+
+    <section id="motivation" class="shell section why" aria-labelledby="why-title">
+      <div class="why-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span>Motivation</p>
+        <h2 id="why-title">Does the source–time pairing matter?</h2>
+        <p>Across 728 PolyBench clips, frozen Qwen3-Omni-30B-A3B scores <strong>68.7%</strong> macro accuracy on raw mixtures. Cropping the mixture to each labeled event and attaching its time marker raises this to <strong>82.1%</strong>. Ground-truth classes and times supplied as text yield 87.3%.</p>
+        <p>Reassigning the markers while keeping each track intact preserves <strong>92.2%</strong> of the gain on counting and first-overlap detection. Tasks that depend on pairing a particular sound with its time retain only <strong>12.0%</strong>.</p>
+      </div>
+      <figure class="source-figure oracle-figure">
+        <a href="assets/binding-experiment.pdf" class="image-link" aria-label="Open the original binding experiment figure (PDF)"><img src="assets/binding-experiment.png" width="1118" height="492" loading="lazy" alt="Paper figure comparing raw, scoped, permuted and text-oracle inputs. Permutation preserves most of the counting and detection gains, with duration, concurrency and classification close to baseline."></a>
+        <figcaption><span>Frozen-model experiment · Cnt, Det, Dur, Cnc and Cls denote counting, detection, duration, concurrency and classification.</span><a href="assets/binding-experiment.pdf">Full figure</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="method-band section" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-intro">
+          <div><p class="eyebrow"><span aria-hidden="true"></span>Method</p><h2 id="method-title">Four tokens for each track</h2></div>
+          <p>A frozen Dasheng-base encoder emits 250 frames per 10-second window. Six queries compete for evidence at each time–frequency position across four attention layers, then pass their entity representations to a LoRA-adapted language model.</p>
+        </div>
+        <div class="method-grid">
+          <figure class="source-figure architecture">
+            <a href="assets/architecture.png" class="image-link" aria-label="Open the full-resolution AET architecture diagram"><img src="assets/architecture.png" width="1802" height="873" loading="lazy" alt="Original AET architecture. Competing queries pool frozen encoder frames into K tracks. Each track supplies index, span, semantic and acoustic tokens to the language model."></a>
+            <figcaption><span>AET architecture · The experiments use Dasheng-base and six tracks.</span><a href="assets/architecture.png">Full figure</a></figcaption>
+          </figure>
+          <div class="token-key">
+            <h3>What does the language model read?</h3>
+            <dl><div><dt><code>&lt;trk<sub>k</sub>&gt;</code> <b>Track index</b></dt><dd>A learned index makes track k addressable.</dd></div>
+              <div><dt><code>&lt;span&gt;</code> <b>Temporal span</b></dt><dd>Occupancy and estimated onset and offset.</dd></div>
+              <div><dt><code>&lt;sem&gt;</code> <b>Semantic identity</b></dt><dd>A class representation aligned to CLAP text.</dd></div>
+              <div><dt><code>&lt;ac&gt;</code> <b>Residual acoustics</b></dt><dd>Acoustic detail beyond the semantic vector.</dd></div></dl>
+          </div>
+        </div>
+        <p class="scope-note"><strong>Training and inference</strong>During training, Hungarian matching assigns tracks to events labeled with a class, onset and offset. Inference uses the mixture alone. Tracks are local to one window, leaving cross-window identity as an open question.</p>
+      </div>
+    </section>
+
+    <section id="results" class="shell section results" aria-labelledby="results-title">
+      <div class="section-intro">
+        <div><p class="eyebrow"><span aria-hidden="true"></span>Evaluation</p><h2 id="results-title">Where do entity tracks help?</h2></div>
+        <p>AET and matched supervised fine-tuning (SFT) use the same Qwen2.5-Omni-7B backbone and question–answer supervision. Trained results are means over three seeds.</p>
+      </div>
+      <div class="result-picker" aria-label="Choose an evaluation"><a id="tab-polybench" href="#polybench">PolyBench</a>
+        <a id="tab-balanced" href="#balanced">Duration-balanced</a>
+        <a id="tab-unseen" href="#unseen">Held-out combinations</a></div>
+      <div class="result-panel" id="polybench">
+        <div class="finding"><p class="finding-stat">+6.9<small>pp</small></p>
+          <h3>First-overlap detection</h3><p>AET improves on matched SFT across all five subtasks. Counting and first-overlap detection gain the most. Macro accuracy reaches 70.8%, compared with 68.7% for the paper’s Qwen3-Omni-30B reference.</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=3">Paper, Table 1</a></div>
+        <div class="data-side"><table><caption class="sr-only">PolyBench</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col"><abbr title="Matched supervised fine-tuning">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">Gain</th></tr></thead>
+          <tbody><tr><th scope="row">Counting</th><td>56.8</td><td class="aet-cell">63.6</td><td class="delta">+6.8</td></tr><tr><th scope="row">Duration</th><td>68.4</td><td class="aet-cell">70.9</td><td class="delta">+2.5</td></tr><tr><th scope="row">Concurrency</th><td>75.9</td><td class="aet-cell">78.4</td><td class="delta">+2.5</td></tr><tr><th scope="row">Classification</th><td>74.8</td><td class="aet-cell">76.8</td><td class="delta">+2.0</td></tr><tr><th scope="row">First-overlap detection</th><td>57.3</td><td class="aet-cell">64.2</td><td class="delta">+6.9</td></tr><tr class="average"><th scope="row">Macro accuracy</th><td>66.6</td><td class="aet-cell">70.8</td><td class="delta">+4.2</td></tr><tr><th scope="row">F1</th><td>69.1</td><td class="aet-cell">72.7</td><td class="delta">+3.6</td></tr></tbody></table><p class="table-note">Scores are on a 0–100 scale. Gain is the difference in points from matched SFT.</p></div>
+      </div>
+      <div class="result-panel" id="balanced">
+        <div class="finding"><p class="finding-stat">−9.9<small>pp</small></p>
+          <h3>Concurrency bias gap</h3><p>Overlapping and single-source audio have equal total duration, while only 27% of items are positive. AET narrows the absolute gap between the true-positive and true-negative rates from 20.2% to 10.3%.</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=4">Paper, Table 2</a></div>
+        <div class="data-side"><table><caption class="sr-only">Duration-balanced</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col"><abbr title="Matched supervised fine-tuning">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">Gain</th></tr></thead>
+          <tbody><tr><th scope="row">Accuracy</th><td>80.7</td><td class="aet-cell">89.0</td><td class="delta">+8.3</td></tr><tr><th scope="row">F1</th><td>64.8</td><td class="aet-cell">80.0</td><td class="delta">+15.2</td></tr><tr><th scope="row">Bias gap ↓</th><td>20.2</td><td class="aet-cell">10.3</td><td class="delta">−9.9</td></tr><tr><th scope="row">False-positive share ↓</th><td>10.1</td><td class="aet-cell">6.0</td><td class="delta">−4.1</td></tr><tr><th scope="row">False-negative share ↓</th><td>9.2</td><td class="aet-cell">5.0</td><td class="delta">−4.2</td></tr></tbody></table><p class="table-note">Scores are on a 0–100 scale. Gain is the difference in points from matched SFT.</p></div>
+      </div>
+      <div class="result-panel" id="unseen">
+        <div class="finding"><p class="finding-stat">+10.8<small>pp</small></p>
+          <h3>Counting on unseen combinations</h3><p>Individual source classes can appear in training. The held-out items pair them in new combinations. From seen to unseen combinations, macro accuracy falls 4.7 points for AET and 9.7 for matched SFT.</p>
+          <a class="table-source" href="assets/auditory-entity-tracks.pdf#page=4">Paper, Table 3</a></div>
+        <div class="data-side"><table><caption class="sr-only">Held-out combinations</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col"><abbr title="Matched supervised fine-tuning">SFT</abbr></th>
+          <th class="aet-col" scope="col">AET</th><th scope="col">Gain</th></tr></thead>
+          <tbody><tr><th scope="row">Counting · seen</th><td>62.4</td><td class="aet-cell">65.8</td><td class="delta">+3.4</td></tr><tr><th scope="row">Counting · unseen</th><td>50.1</td><td class="aet-cell">60.9</td><td class="delta">+10.8</td></tr><tr><th scope="row">Detection · seen</th><td>63.1</td><td class="aet-cell">66.9</td><td class="delta">+3.8</td></tr><tr><th scope="row">Detection · unseen</th><td>50.3</td><td class="aet-cell">61.2</td><td class="delta">+10.9</td></tr></tbody></table><p class="table-note">Scores are on a 0–100 scale. Gain is the difference in points from matched SFT.</p></div>
+      </div>
+    </section>
+
+    <section id="citation" class="cite-band section" aria-labelledby="cite-title">
+      <div class="shell citation-grid">
+        <div class="cite-info">
+          <p class="eyebrow"><span aria-hidden="true"></span>Paper details</p>
+          <h2 id="cite-title">Cite this work</h2>
+          <p class="paper-name" lang="en">Auditory Entity Tracks: A Structured Source Interface for Polyphonic Audio Understanding</p>
+          <p class="cite-authors" lang="en">Zhiyuan Hu<sup>1</sup>, Qiyu Zhang<sup>2</sup>, Xusheng Yang<sup>1</sup>, Yuexian Zou<sup>1,∗</sup></p>
+          <div class="affiliations" id="affiliations"><p><sup>1</sup> Guangdong Provincial Key Laboratory of Ultra High Definition Immersive Media Technology, Shenzhen Graduate School, Peking University</p><p><sup>2</sup> Wuhan University</p><p><sup>∗</sup> Corresponding author</p></div>
+        </div>
+        <div class="bib-box">
+          <div class="bib-header"><span>BibTeX</span><button class="copy" data-copied="Copied" data-manual="Citation selected. Use your system copy command." hidden type="button"><span class="copy-icon" aria-hidden="true"></span><span>Copy</span></button></div>
+          <pre><code id="bibtex"><span class="bib-type">@unpublished</span>{huAET,
+  <span class="bib-key">author</span> = {Hu, Zhiyuan and Zhang, Qiyu and
+    Yang, Xusheng and Zou, Yuexian},
+  <span class="bib-key">title </span> = {Auditory Entity Tracks: A Structured Source
+    Interface for Polyphonic Audio Understanding},
+  <span class="bib-key">note  </span> = {Manuscript}
+}</code></pre>
+          <div class="bib-bottom"><a href="assets/auditory-entity-tracks.bib" download="auditory-entity-tracks.bib">Download .bib file</a><span class="copy-status" role="status"></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span lang="en">Auditory Entity Tracks</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
